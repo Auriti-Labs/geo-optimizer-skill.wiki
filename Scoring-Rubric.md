@@ -76,7 +76,7 @@ The total score is the sum of all points earned across **8 categories**, capped 
 | `content_lists_or_tables` | 2 | Contains `<ul>`, `<ol>`, or `<table>` elements |
 | `content_front_loading` | 2 | Key information with data in the first 30% of the content |
 
-### 6. Brand & Entity — max 10 pts (new in v3.18)
+### 6. Brand & Entity — max 10 pts `🆕 NEW`
 
 | Signal | Points | Condition |
 |--------|--------|-----------|
@@ -109,7 +109,7 @@ Based on the [geo-checklist.dev](https://geo-checklist.dev) emerging standard.
 
 ---
 
-## Informational Checks (no score impact)
+## Informational Checks (no score impact) `🆕 NEW`
 
 These checks provide additional insights but do not affect the GEO score.
 

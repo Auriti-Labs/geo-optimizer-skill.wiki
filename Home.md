@@ -17,7 +17,7 @@ Welcome to the GEO Optimizer documentation (v3.18) — the open-source toolkit f
 | [CI/CD Integration](CI-CD-Integration) | GitHub Actions, GitLab CI, Jenkins |
 | [AI Bots Reference](AI-Bots-Reference) | All 22 AI crawlers with tier classification |
 | [GEO Methods](GEO-Methods) | 42 citability methods with measured impact |
-| [Scoring Rubric](Scoring-Rubric) | How the 0-100 score is calculated (8 categories) |
+| [Scoring Rubric](Scoring-Rubric) | How the 0-100 score is calculated (8 categories) `🆕 v3.18` |
 | [AI Context Files](AI-Context-Files) | Use as context in Claude, ChatGPT, Cursor |
 | [Troubleshooting](Troubleshooting) | Common issues and solutions |
 
