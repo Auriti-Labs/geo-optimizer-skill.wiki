@@ -1,6 +1,6 @@
 # GEO Scoring Rubric
 
-How the GEO Score (0–100) is computed. Based on the Princeton KDD 2024 research on Generative Engine Optimization, extended with AutoGEO ICLR 2026 and geo-checklist.dev signals.
+How the GEO Score (0–100) is computed. Based on the Princeton KDD 2024 research on Generative Engine Optimization, extended with AutoGEO ICLR 2026, Growth Marshal 2026, and SE Ranking 2025 findings.
 
 ---
 
@@ -15,9 +15,9 @@ How the GEO Score (0–100) is computed. Based on the Princeton KDD 2024 researc
 
 ---
 
-## Categories and Weights (v3.14)
+## Categories and Weights (v3.18)
 
-The total score is the sum of all points earned across **7 categories**, capped at 100.
+The total score is the sum of all points earned across **8 categories**, capped at 100.
 
 ### 1. robots.txt — max 18 pts
 
@@ -27,35 +27,33 @@ The total score is the sum of all points earned across **7 categories**, capped 
 | `robots_citation_ok` | 13 | All 4 citation bots allowed (OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot) |
 | `robots_some_allowed` | 10 | At least some AI bots allowed (partial credit — **not cumulative** with `citation_ok`) |
 
-> **Citation bots** are the most critical: OAI-SearchBot, ClaudeBot, Claude-SearchBot, and PerplexityBot drive real-time citations in ChatGPT, Claude, and Perplexity. The `robots_some_allowed` score is awarded only when citation bots are not fully covered — it acts as partial credit for sites that allow some AI bots via wildcard rules.
+> **Citation bots** are the most critical: OAI-SearchBot, ClaudeBot, Claude-SearchBot, and PerplexityBot drive real-time citations in ChatGPT, Claude, and Perplexity.
 
 ### 2. llms.txt — max 18 pts
 
 | Signal | Points | Condition |
 |--------|--------|-----------|
-| `llms_found` | 6 | `/llms.txt` exists at site root |
+| `llms_found` | 5 | `/llms.txt` exists at site root |
 | `llms_h1` | 2 | File has a top-level H1 heading |
+| `llms_blockquote` | 1 | File has a `>` blockquote description |
 | `llms_sections` | 2 | File has H2 content sections |
 | `llms_links` | 2 | File contains at least one URL link |
 | `llms_depth` | 2 | Word count ≥ 1,000 (substantial index) |
 | `llms_depth_high` | 2 | Word count ≥ 5,000 (comprehensive index) |
 | `llms_full` | 2 | `llms-full.txt` also exists at site root |
 
-> Quality is now graduated: a minimal llms.txt scores 6 pts, but a deep, well-structured file with a companion `llms-full.txt` can earn all 18.
-
-### 3. Schema JSON-LD — max 22 pts
+### 3. Schema JSON-LD — max 16 pts
 
 | Signal | Points | Condition |
 |--------|--------|-----------|
 | `schema_any_valid` | 2 | Any valid JSON-LD schema found in the page |
 | `schema_richness` | 3 | Schema contains 5+ relevant attributes (Growth Marshal 2026) |
-| `schema_faq` | 5 | `FAQPage` schema present |
+| `schema_faq` | 3 | `FAQPage` schema present |
 | `schema_article` | 3 | `Article` or `BlogPosting` schema present |
 | `schema_organization` | 3 | `Organization` schema present |
-| `schema_website` | 3 | `WebSite` schema present |
-| `schema_sameas` | 3 | `sameAs` links to authoritative domains (Wikipedia, Wikidata, LinkedIn, etc.) |
+| `schema_website` | 2 | `WebSite` schema present |
 
-> The `schema_sameas` signal rewards knowledge graph connections. Authoritative domains: wikipedia.org, wikidata.org, linkedin.com, crunchbase.com, github.com, twitter.com/x.com, facebook.com.
+> `schema_sameas` (previously 3 pts) has been migrated to the **Brand & Entity** category as `brand_kg_readiness`.
 
 ### 4. Meta Tags — max 14 pts
 
@@ -66,27 +64,39 @@ The total score is the sum of all points earned across **7 categories**, capped 
 | `meta_canonical` | 3 | `<link rel="canonical">` present |
 | `meta_og` | 4 | Open Graph tags present (`og:title`, `og:description`) |
 
-### 5. Content Quality — max 14 pts
+### 5. Content Quality — max 12 pts
 
 | Signal | Points | Condition |
 |--------|--------|-----------|
 | `content_h1` | 2 | Page has at least one `<h1>` heading |
-| `content_numbers` | 2 | Page contains statistics (numbers, percentages) |
-| `content_links` | 2 | Page contains external citation links |
+| `content_numbers` | 1 | Page contains statistics (numbers, percentages) |
+| `content_links` | 1 | Page contains external citation links |
 | `content_word_count` | 2 | Page has ≥ 300 words of substantive content |
 | `content_heading_hierarchy` | 2 | Has H2 + H3 headings in correct hierarchy |
 | `content_lists_or_tables` | 2 | Contains `<ul>`, `<ol>`, or `<table>` elements |
-| `content_front_loading` | 2 | Key information appears in the first 30% of the content |
+| `content_front_loading` | 2 | Key information with data in the first 30% of the content |
 
-### 6. Signals — max 8 pts (new)
+### 6. Brand & Entity — max 10 pts (new in v3.18)
+
+| Signal | Points | Condition |
+|--------|--------|-----------|
+| `brand_entity_coherence` | 3 | Brand name consistent across H1, title, og:title, schema Organization name |
+| `brand_kg_readiness` | 3 | `sameAs` links to Knowledge Graph pillars: Wikipedia, Wikidata, LinkedIn, Crunchbase |
+| `brand_about_contact` | 2 | Visible `/about` link + Organization schema with address/telephone/contactPoint |
+| `brand_geo_identity` | 1 | `hreflang` tags or geo schema (LocalBusiness, address, areaServed) |
+| `brand_topic_authority` | 1 | FAQPage depth (3+ questions) or Article with `dateModified` |
+
+> Inspired by SEOZoom GEO Audit comparison. Measures technical proxy signals that correlate with AI brand perception — no LLM API calls required.
+
+### 7. Signals — max 6 pts
 
 | Signal | Points | Condition |
 |--------|--------|-----------|
 | `signals_lang` | 3 | `<html lang="...">` attribute is set |
-| `signals_rss` | 3 | RSS or Atom feed is discoverable |
-| `signals_freshness` | 2 | `dateModified` in schema or `Last-Modified` HTTP header present |
+| `signals_rss` | 2 | RSS or Atom feed is discoverable |
+| `signals_freshness` | 1 | `dateModified` in schema or `Last-Modified` HTTP header present |
 
-### 7. AI Discovery — max 6 pts (new)
+### 8. AI Discovery — max 6 pts
 
 Based on the [geo-checklist.dev](https://geo-checklist.dev) emerging standard.
 
@@ -99,16 +109,30 @@ Based on the [geo-checklist.dev](https://geo-checklist.dev) emerging standard.
 
 ---
 
+## Informational Checks (no score impact)
+
+These checks provide additional insights but do not affect the GEO score.
+
+| Check | What it detects |
+|-------|-----------------|
+| **CDN AI Crawler Access** | Tests if CDN (Cloudflare, Akamai, Vercel) blocks GPTBot, ClaudeBot, PerplexityBot |
+| **JS Rendering** | Checks if content is accessible without JavaScript. Detects SPA frameworks (React, Vue, Next.js, Astro) |
+| **WebMCP Readiness** | Chrome WebMCP support: `registerTool()` API, `toolname`/`tooldescription` attributes, `potentialAction` schema, labeled forms, OpenAPI spec |
+| **Negative Signals** | 8 anti-citation signals: CTA overload, popup/modal, thin content, broken links, keyword stuffing, missing author, boilerplate ratio, mixed signals |
+
+---
+
 ## Total Points Reference
 
 | Category | Max Points |
 |----------|-----------|
 | robots.txt | 18 |
 | llms.txt | 18 |
-| Schema JSON-LD | 22 |
+| Schema JSON-LD | 16 |
 | Meta Tags | 14 |
-| Content Quality | 14 |
-| Signals | 8 |
+| Content Quality | 12 |
+| Brand & Entity | 10 |
+| Signals | 6 |
 | AI Discovery | 6 |
 | **Total** | **100** |
 
@@ -118,6 +142,7 @@ Based on the [geo-checklist.dev](https://geo-checklist.dev) emerging standard.
 
 | Version | Change |
 |---------|--------|
+| v3.18 | 8 categories (added Brand & Entity 10 pts), `schema_sameas` migrated to Brand KG, reduced Schema/Content/Signals weights, added WebMCP Readiness + Negative Signals as informational checks |
 | v3.14 | 7 categories (added Signals + AI Discovery), `schema_richness` + `schema_sameas`, graduated llms.txt scoring, content structure checks, bands adjusted |
 | v3.0.0 | 5 categories, `schema_website` 10 pts, `meta_description` 8 pts |
 | v1.5.0 | Original weights |
