@@ -22,6 +22,7 @@
 
 ### What's New in v3.19
 
+🏗️ Trust Stack Score `NEW`
 🛡️ Prompt Injection Detection `NEW`
 🔧 29 Bug Fixes (v3.18.8)
 🏢 Brand & Entity Signals

@@ -120,6 +120,7 @@ These checks provide additional insights but do not affect the GEO score.
 | **WebMCP Readiness** | Chrome WebMCP support: `registerTool()` API, `toolname`/`tooldescription` attributes, `potentialAction` schema, labeled forms, OpenAPI spec |
 | **Negative Signals** | 8 anti-citation signals: CTA overload, popup/modal, thin content, broken links, keyword stuffing, missing author, boilerplate ratio, mixed signals |
 | **Prompt Injection Detection** `🆕 v3.19` | 8 manipulation patterns: hidden text (CSS), invisible Unicode, LLM instructions, HTML comment injection, monochrome text, micro-font, data-attr injection, aria-hidden abuse. Severity: clean/suspicious/critical |
+| **Trust Stack Score** `🆕 v3.19.1` | 5-layer trust aggregation: Technical (HTTPS, headers), Identity (author, org), Social (sameAs, reviews), Academic (citations, references), Consistency (brand, dates). Grade A-F (0-25) |
 
 ---
 
