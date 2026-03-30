@@ -20,10 +20,10 @@
 
 ---
 
-### What's New in v3.18
+### What's New in v3.19
 
-🏢 Brand & Entity Signals `NEW`
-🤖 WebMCP Readiness `NEW`
-⚠️ Negative Signals `NEW`
-🎨 Rich CLI v2 `NEW`
-🔒 14 Security Fixes
+🛡️ Prompt Injection Detection `NEW`
+🔧 29 Bug Fixes (v3.18.8)
+🏢 Brand & Entity Signals
+🤖 WebMCP Readiness
+⚠️ Negative Signals
