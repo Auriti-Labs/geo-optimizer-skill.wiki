@@ -15,7 +15,7 @@ Welcome to the GEO Optimizer documentation (v3.19) — the open-source toolkit f
 | [Schema Injector](Schema-Injector) | Generate and inject JSON-LD schema |
 | [MCP Server](MCP-Server) | Use from Claude, Cursor, Windsurf |
 | [CI/CD Integration](CI-CD-Integration) | GitHub Actions, GitLab CI, Jenkins |
-| [AI Bots Reference](AI-Bots-Reference) | All 24 AI crawlers with tier classification |
+| [AI Bots Reference](AI-Bots-Reference) | All 27 AI crawlers with tier classification |
 | [GEO Methods](GEO-Methods) | 42 citability methods with measured impact |
 | [Scoring Rubric](Scoring-Rubric) | How the 0-100 score is calculated (8 categories) `🆕 v3.18` |
 | [AI Context Files](AI-Context-Files) | Use as context in Claude, ChatGPT, Cursor |

@@ -146,5 +146,5 @@ These checks provide additional insights but do not affect the GEO score.
 |---------|--------|
 | v3.18 | 8 categories (added Brand & Entity 10 pts), `schema_sameas` migrated to Brand KG, reduced Schema/Content/Signals weights, added WebMCP Readiness + Negative Signals as informational checks |
 | v3.14 | 7 categories (added Signals + AI Discovery), `schema_richness` + `schema_sameas`, graduated llms.txt scoring, content structure checks, bands adjusted |
-| v3.0.0 | 5 categories, `schema_website` 10 pts, `meta_description` 8 pts |
+| v3.0.0 | 5 categories (legacy), `schema_website` 10 pts, `meta_description` 8 pts |
 | v1.5.0 | Original weights |
