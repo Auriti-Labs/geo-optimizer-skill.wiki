@@ -262,6 +262,22 @@ Check which AI bots can access a website via robots.txt. Returns per-bot status 
 }
 ```
 
+### 9. `geo_trust_score`
+
+5-layer trust signal aggregation: Technical, Identity, Social, Academic, Consistency. Returns composite grade A-F.
+
+| Argument | Type | Required | Description |
+|----------|------|----------|-------------|
+| `url` | string | yes | URL to analyze |
+
+### 10. `geo_negative_signals`
+
+Detect 8 anti-citation signals: CTA overload, popups, thin content, keyword stuffing, missing author, broken links, boilerplate ratio, mixed signals.
+
+| Argument | Type | Required | Description |
+|----------|------|----------|-------------|
+| `url` | string | yes | URL to analyze |
+
 ---
 
 ## Resources (5)
@@ -270,7 +286,7 @@ MCP resources provide read-only reference data. Access them via the `geo://` URI
 
 | URI | Description |
 |-----|-------------|
-| `geo://ai-bots` | List of all 24 tracked AI bots with 3-tier classification (training/search/user) and citation bot identification |
+| `geo://ai-bots` | List of all 27 tracked AI bots with 3-tier classification (training/search/user) and citation bot identification |
 | `geo://score-bands` | GEO score band definitions (critical, foundation, good, excellent) with ranges |
 | `geo://methods` | The 11 citability methods with measured impact data and max scores |
 | `geo://changelog` | Latest changes from CHANGELOG.md (first 50 lines) |
