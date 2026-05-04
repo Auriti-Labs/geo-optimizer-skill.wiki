@@ -49,7 +49,7 @@ Welcome to the GEO Optimizer documentation (v4.7.0) — the open-source toolkit 
 ## Links
 
 - [PyPI Package](https://pypi.org/project/geo-optimizer-skill/)
-- [Live Demo](https://geo-optimizer-web.onrender.com)
+- [Live Demo](https://geoready.dev)
 - [GitHub Repository](https://github.com/Auriti-Labs/geo-optimizer-skill)
 - [Changelog](https://github.com/Auriti-Labs/geo-optimizer-skill/blob/main/CHANGELOG.md)
 - [Contributing Guide](https://github.com/Auriti-Labs/geo-optimizer-skill/blob/main/CONTRIBUTING.md)
